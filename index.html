@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>🤖 NEXUS AI</h1>
+    <p>ඔබේ පුද්ගලික AI සහායකයා</p>
+
+    <div id="chat">
+      <div class="bot">ආයුබෝවන්! මම NEXUS AI. මගෙන් ඕනෑම දෙයක් අහන්න.</div>
+    </div>
+
+    <form id="chatForm">
+      <input id="message" type="text" placeholder="ඔබේ පණිවිඩය..." required>
+      <button type="submit">යවන්න</button>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = input.value.trim();
+      if (!message) return;
+
+      chat.innerHTML += `<div class="user">${escapeHTML(message)}</div>`;
+      input.value = "";
+      const loading = document.createElement("div");
+      loading.className = "bot";
+      loading.textContent = "NEXUS AI පිළිතුර සකස් කරමින්...";
+      chat.appendChild(loading);
+
+      const answer = await sendToNexusAI(message);
+      loading.textContent = answer;
+      chat.scrollTop = chat.scrollHeight;
+    });
+
+    function escapeHTML(value) {
+      const div = document.createElement("div");
+      div.textContent = value;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
